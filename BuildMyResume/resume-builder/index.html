@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume Builder</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header>
+    <h1>Resume Builder</h1>
+    <p>Fill in your details — your resume updates live on the right.</p>
+  </header>
+
+  <main>
+    <!-- FORM PANEL -->
+    <section class="form-panel">
+
+      <div class="form-section">
+        <h2>Personal Info</h2>
+        <input type="text" id="name" placeholder="Full Name" oninput="update()" />
+        <input type="text" id="role" placeholder="Job Title / Role" oninput="update()" />
+        <input type="email" id="email" placeholder="Email Address" oninput="update()" />
+        <input type="text" id="phone" placeholder="Phone Number" oninput="update()" />
+        <input type="text" id="location" placeholder="City, Country" oninput="update()" />
+        <input type="text" id="linkedin" placeholder="LinkedIn URL (optional)" oninput="update()" />
+        <input type="text" id="github" placeholder="GitHub URL (optional)" oninput="update()" />
+      </div>
+
+      <div class="form-section">
+        <h2>Summary</h2>
+        <textarea id="summary" rows="4" placeholder="Write a short professional summary..." oninput="update()"></textarea>
+      </div>
+
+      <div class="form-section">
+        <h2>Experience</h2>
+        <div id="exp-list"></div>
+        <button class="add-btn" onclick="addExperience()">+ Add Experience</button>
+      </div>
+
+      <div class="form-section">
+        <h2>Education</h2>
+        <div id="edu-list"></div>
+        <button class="add-btn" onclick="addEducation()">+ Add Education</button>
+      </div>
+
+      <div class="form-section">
+        <h2>Skills</h2>
+        <textarea id="skills" rows="3" placeholder="e.g. HTML, CSS, JavaScript, Python, Git..." oninput="update()"></textarea>
+      </div>
+
+      <div class="form-section">
+        <h2>Projects</h2>
+        <div id="proj-list"></div>
+        <button class="add-btn" onclick="addProject()">+ Add Project</button>
+      </div>
+
+      <button class="download-btn" onclick="downloadPDF()">⬇ Download as PDF</button>
+    </section>
+
+    <!-- PREVIEW PANEL -->
+    <section class="preview-panel">
+      <div id="resume-preview" class="resume">
+        <div class="resume-header">
+          <h1 id="prev-name">Your Name</h1>
+          <p id="prev-role" class="prev-role">Job Title</p>
+          <div id="prev-contact" class="prev-contact"></div>
+        </div>
+
+        <div id="prev-summary-section" class="resume-section">
+          <h2>Summary</h2>
+          <p id="prev-summary"></p>
+        </div>
+
+        <div id="prev-exp-section" class="resume-section">
+          <h2>Experience</h2>
+          <div id="prev-exp"></div>
+        </div>
+
+        <div id="prev-edu-section" class="resume-section">
+          <h2>Education</h2>
+          <div id="prev-edu"></div>
+        </div>
+
+        <div id="prev-skills-section" class="resume-section">
+          <h2>Skills</h2>
+          <div id="prev-skills" class="skills-grid"></div>
+        </div>
+
+        <div id="prev-proj-section" class="resume-section">
+          <h2>Projects</h2>
+          <div id="prev-proj"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
